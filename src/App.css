@@ -1,0 +1,224 @@
+/* ===== Cores do projeto (altere aqui para mudar o tema inteiro) ===== */
+:root {
+  --azul: #1e5aa8;
+  --azul-escuro: #14407a;
+  --azul-claro: #e8f0fb;
+  --cinza-fundo: #f3f5f8;
+  --cinza-borda: #d5dbe3;
+  --cinza-texto: #5b6573;
+  --texto: #1f2933;
+  --branco: #ffffff;
+  --erro: #c0392b;
+}
+
+/* ===== Base ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--cinza-fundo);
+  color: var(--texto);
+}
+
+h1 {
+  color: var(--azul-escuro);
+  font-size: 26px;
+}
+
+h2 {
+  color: var(--cinza-texto);
+  font-size: 18px;
+  margin-top: 32px;
+}
+
+/* ===== Menu superior ===== */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: var(--azul-escuro);
+}
+
+nav h1 {
+  color: var(--branco);
+  font-size: 20px;
+  margin: 0 24px 0 0;
+}
+
+nav a {
+  color: var(--branco);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* O botão Sair fica no canto direito */
+nav div:last-child {
+  margin-left: auto;
+}
+
+nav button {
+  background-color: transparent;
+  border: 1px solid var(--branco);
+  color: var(--branco);
+  margin: 0;
+}
+
+nav button:hover {
+  background-color: var(--branco);
+  color: var(--azul-escuro);
+}
+
+/* ===== Área das telas (Clientes, Veículos, Propostas) ===== */
+.pagina {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 24px 40px;
+}
+
+/* ===== Formulários ===== */
+form {
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+form div {
+  margin-bottom: 10px;
+}
+
+form p {
+  color: var(--cinza-texto);
+  margin: 4px 0 12px;
+}
+
+input,
+select {
+  width: 220px;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  margin-right: 6px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: var(--branco);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.15);
+}
+
+select:disabled {
+  background-color: #eef1f5;
+  cursor: not-allowed;
+}
+
+input[name="numero"] {
+  width: 100px;
+}
+
+input[name="uf"] {
+  width: 70px;
+}
+
+/* ===== Botões ===== */
+button {
+  background-color: var(--azul);
+  color: var(--branco);
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  margin-right: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--azul-escuro);
+}
+
+button:disabled {
+  background-color: #aab4c2;
+  cursor: not-allowed;
+}
+
+/* ===== Cards da lista ===== */
+.card {
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-left: 4px solid var(--azul);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  color: var(--azul-escuro);
+}
+
+.card p {
+  margin: 4px 0;
+  color: var(--cinza-texto);
+}
+
+.card button {
+  margin-top: 8px;
+}
+
+/* ===== Mensagens ===== */
+.erro {
+  color: var(--erro);
+  margin: 6px 0;
+}
+
+.dica {
+  color: var(--cinza-texto);
+  font-size: 13px;
+}
+
+/* ===== Tela de login ===== */
+.login {
+  max-width: 340px;
+  margin: 80px auto;
+  padding: 32px;
+  text-align: center;
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.login h1 {
+  margin-top: 0;
+}
+
+.login h2 {
+  margin: 0 0 20px;
+  font-weight: normal;
+}
+
+.login form {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.login input,
+.login button {
+  width: 100%;
+  margin-right: 0;
+}
