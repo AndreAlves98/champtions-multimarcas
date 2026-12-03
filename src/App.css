@@ -8,15 +8,25 @@
   --cinza-texto: #5b6573;
   --texto: #1f2933;
   --branco: #ffffff;
-  --erro: #c0392b;
+  --erro: #b3261e;
+  --erro-claro: #fdecea;
+  --sucesso: #1b6b3a;
+  --sucesso-claro: #e6f4ea;
 }
 
 /* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background-color: var(--cinza-fundo);
   color: var(--texto);
+  line-height: 1.4;
 }
 
 h1 {
@@ -30,50 +40,76 @@ h2 {
   margin-top: 32px;
 }
 
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
 /* ===== Menu superior ===== */
-nav {
+.menu {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 8px 16px;
   padding: 12px 24px;
   background-color: var(--azul-escuro);
 }
 
-nav h1 {
+.marca {
   color: var(--branco);
   font-size: 20px;
-  margin: 0 24px 0 0;
+  font-weight: bold;
+  margin-right: 8px;
 }
 
-nav a {
+.menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
   color: var(--branco);
   text-decoration: none;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: 6px;
 }
 
-nav a:hover {
+.menu a:hover {
   background-color: rgba(255, 255, 255, 0.18);
 }
 
-/* O botão Sair fica no canto direito */
-nav div:last-child {
-  margin-left: auto;
+.menu a.active {
+  background-color: rgba(255, 255, 255, 0.28);
+  font-weight: bold;
 }
 
-nav button {
+.menu a:focus-visible,
+.menu button:focus-visible {
+  outline-color: var(--branco);
+}
+
+/* O botão Sair fica no canto direito */
+.menu .sair {
+  margin: 0 0 0 auto;
   background-color: transparent;
   border: 1px solid var(--branco);
-  color: var(--branco);
-  margin: 0;
 }
 
-nav button:hover {
+.menu .sair:hover {
   background-color: var(--branco);
   color: var(--azul-escuro);
 }
 
-/* ===== Área das telas (Clientes, Veículos, Propostas) ===== */
+/* ===== Área das telas ===== */
 .pagina {
   max-width: 900px;
   margin: 24px auto;
@@ -90,32 +126,57 @@ form {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
-form div {
-  margin-bottom: 10px;
+/* Linha de campos: quebra sozinha quando a tela é estreita */
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-form p {
+.campo {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo.pequeno {
+  flex: 0 1 110px;
+}
+
+label,
+.rotulo {
+  font-size: 13px;
+  font-weight: bold;
   color: var(--cinza-texto);
-  margin: 4px 0 12px;
 }
 
 input,
 select {
-  width: 220px;
-  box-sizing: border-box;
-  padding: 9px 10px;
-  margin-right: 6px;
+  width: 100%;
+  padding: 10px;
   border: 1px solid var(--cinza-borda);
   border-radius: 6px;
   font-size: 14px;
   background-color: var(--branco);
+  color: var(--texto);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--erro);
 }
 
 input:focus,
 select:focus {
-  outline: none;
   border-color: var(--azul);
   box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.15);
+}
+
+input[readonly] {
+  background-color: #eef1f5;
 }
 
 select:disabled {
@@ -123,21 +184,47 @@ select:disabled {
   cursor: not-allowed;
 }
 
-input[name="numero"] {
-  width: 100px;
+/* Input + botão lado a lado */
+.campo-acao {
+  display: flex;
+  gap: 8px;
 }
 
-input[name="uf"] {
-  width: 70px;
+.campo-acao input {
+  flex: 1;
+  min-width: 0;
+}
+
+.campo-acao button {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.resumo {
+  color: var(--cinza-texto);
+  margin: 4px 0 12px;
+}
+
+.valor-fipe {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.fipe-box {
+  background-color: var(--azul-claro);
+  border-radius: 8px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
 }
 
 /* ===== Botões ===== */
 button {
   background-color: var(--azul);
   color: var(--branco);
-  border: none;
+  border: 1px solid var(--azul);
   border-radius: 6px;
-  padding: 9px 16px;
+  padding: 10px 16px;
   margin-right: 6px;
   font-size: 14px;
   cursor: pointer;
@@ -149,7 +236,50 @@ button:hover {
 
 button:disabled {
   background-color: #aab4c2;
+  border-color: #aab4c2;
   cursor: not-allowed;
+}
+
+button.secundario {
+  background-color: var(--branco);
+  color: var(--azul);
+}
+
+button.secundario:hover {
+  background-color: var(--azul-claro);
+}
+
+button.perigo {
+  background-color: var(--erro);
+  border-color: var(--erro);
+}
+
+button.perigo:hover {
+  background-color: #8c1d18;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.acoes button {
+  margin: 0;
+}
+
+/* ===== Pesquisa e filtros ===== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filtros .contagem {
+  flex: 1 1 100%;
+  margin: 0;
 }
 
 /* ===== Cards da lista ===== */
@@ -161,6 +291,7 @@ button:disabled {
   padding: 14px 18px;
   margin-bottom: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow-wrap: anywhere;
 }
 
 .card h3 {
@@ -180,12 +311,114 @@ button:disabled {
 /* ===== Mensagens ===== */
 .erro {
   color: var(--erro);
-  margin: 6px 0;
+  font-size: 13px;
+  margin: 2px 0;
 }
 
 .dica {
   color: var(--cinza-texto);
   font-size: 13px;
+  margin: 2px 0;
+}
+
+.mensagem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.mensagem.sucesso {
+  background-color: var(--sucesso-claro);
+  color: var(--sucesso);
+  border: 1px solid var(--sucesso);
+}
+
+.mensagem.erro {
+  background-color: var(--erro-claro);
+  color: var(--erro);
+  border: 1px solid var(--erro);
+}
+
+.mensagem .fechar {
+  margin: 0;
+  padding: 0 8px;
+  font-size: 20px;
+  line-height: 1.2;
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+.mensagem .fechar:hover {
+  background: transparent;
+  opacity: 0.7;
+}
+
+/* ===== Dashboard ===== */
+.resumo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.resumo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-top: 4px solid var(--azul);
+  border-radius: 8px;
+  color: var(--cinza-texto);
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+a.resumo-card:hover {
+  background-color: var(--azul-claro);
+}
+
+.resumo-card .numero {
+  color: var(--azul-escuro);
+  font-size: 24px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.situacoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.situacoes li {
+  margin-bottom: 14px;
+}
+
+.situacao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.barra {
+  height: 10px;
+  background-color: var(--cinza-borda);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra div {
+  height: 100%;
+  background-color: var(--azul);
 }
 
 /* ===== Tela de login ===== */
@@ -215,10 +448,77 @@ button:disabled {
   box-shadow: none;
   padding: 0;
   margin: 0;
+  text-align: left;
 }
 
-.login input,
+.login .campo {
+  margin-bottom: 12px;
+}
+
 .login button {
   width: 100%;
   margin-right: 0;
+}
+
+/* ===== Telas pequenas (celular) ===== */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .menu {
+    padding: 10px 12px;
+  }
+
+  .marca {
+    flex: 1 1 100%;
+  }
+
+  .menu-links {
+    flex: 1 1 100%;
+  }
+
+  .menu-links li {
+    flex: 1 1 auto;
+  }
+
+  .menu a {
+    text-align: center;
+  }
+
+  .menu .sair {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+
+  .pagina {
+    margin: 16px auto;
+    padding: 0 12px 32px;
+  }
+
+  form {
+    padding: 14px;
+  }
+
+  /* 16px evita o zoom automático do iPhone ao tocar no campo */
+  input,
+  select {
+    font-size: 16px;
+  }
+
+  .campo,
+  .campo.pequeno {
+    flex: 1 1 100%;
+  }
+
+  .acoes button,
+  .pagina > button {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+
+  .login {
+    margin: 24px 12px;
+    padding: 24px 16px;
+  }
 }

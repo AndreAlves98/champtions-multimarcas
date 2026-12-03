@@ -1,5 +1,5 @@
 import React from "react";
-import { Navigate, Outlet, Link, useNavigate } from "react-router-dom";
+import { Navigate, Outlet, NavLink, useNavigate } from "react-router-dom";
 
 // Protege as telas: se não estiver logado volta para o login.
 // Também mostra o menu de navegação nas telas internas.
@@ -17,21 +17,28 @@ const PrivateRoute = () => {
 
   return (
     <>
-      <nav>
-        <h1>Champions Multimarcas</h1>
-        <div>
-          <Link to="/clientes">Clientes</Link>
-        </div>
-        <div>
-          <Link to="/veiculos">Veículos</Link>
-        </div>
-        <div>
-          <Link to="/propostas">Propostas</Link>
-        </div>
-        <div>
-          <button onClick={handleLogout}>Sair</button>
-        </div>
-      </nav>
+      <header>
+        <nav className="menu" aria-label="Menu principal">
+          <span className="marca">Champions Multimarcas</span>
+          <ul className="menu-links">
+            <li>
+              <NavLink to="/dashboard">Dashboard</NavLink>
+            </li>
+            <li>
+              <NavLink to="/clientes">Clientes</NavLink>
+            </li>
+            <li>
+              <NavLink to="/veiculos">Veículos</NavLink>
+            </li>
+            <li>
+              <NavLink to="/propostas">Propostas</NavLink>
+            </li>
+          </ul>
+          <button type="button" className="sair" onClick={handleLogout}>
+            Sair
+          </button>
+        </nav>
+      </header>
       <Outlet />
     </>
   );
